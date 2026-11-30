@@ -1,6 +1,7 @@
--- NOT APPLIED. Do not run this on the live database until 승현 approves it.
+-- Approved by 승현 on 2026-11-30 and applied to the live database.
 -- Adds an in-app decision reason for tutor applications, and optional lesson slots.
 -- Existing booking and application policies are left in place.
+-- Trigger functions stay in public for the trigger, and execute is revoked from API roles.
 
 alter table public.tutor_applications
   add column if not exists decision_reason text;
@@ -125,3 +126,6 @@ create trigger sync_slot_from_booking
 after update of status on public.bookings
 for each row
 execute function public.sync_slot_from_booking();
+
+revoke all on function public.hold_slot_on_booking() from public, anon, authenticated;
+revoke all on function public.sync_slot_from_booking() from public, anon, authenticated;
