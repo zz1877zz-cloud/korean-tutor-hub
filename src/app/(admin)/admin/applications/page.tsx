@@ -16,12 +16,14 @@ type Application = {
   created_at: string
   user_id: string
   avatar_url: string | null
+  decision_reason?: string | null
 }
 
 export default function AdminApplicationsPage() {
   const [apps, setApps] = useState<Application[]>([])
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState("")
+  const [reasons, setReasons] = useState<Record<string, string>>({})
   const [isAdmin, setIsAdmin] = useState(false)
   const supabase = createClient()
   const router = useRouter()
@@ -84,13 +86,11 @@ export default function AdminApplicationsPage() {
       return
     }
 
-    const { error: updateError } = await supabase
-      .from("tutor_applications")
-      .update({
-        status: "approved",
-        reviewed_at: new Date().toISOString(),
-      })
-      .eq("id", app.id)
+    const { error: updateError } = await saveDecision(
+      app.id,
+      "approved",
+      "승인되었어요. 튜터 찾기와 내 채널이 열려요."
+    )
 
     if (updateError) {
       setMessage("상태를 바꾸지 못했어요: " + updateError.message)
@@ -114,23 +114,46 @@ export default function AdminApplicationsPage() {
     checkAdminAndLoad()
   }
 
-  async function handleReject(app: Application) {
-    setMessage("처리 중...")
-
-    const { error } = await supabase
+  async function saveDecision(id: string, status: "approved" | "rejected", reason: string) {
+    const reviewed_at = new Date().toISOString()
+    const withReason = await supabase
       .from("tutor_applications")
-      .update({
-        status: "rejected",
-        reviewed_at: new Date().toISOString(),
-      })
-      .eq("id", app.id)
+      .update({ status, reviewed_at, decision_reason: reason })
+      .eq("id", id)
+
+    if (!withReason.error) return { error: null, storedReason: true }
+
+    const missingColumn = /decision_reason|column/i.test(withReason.error.message)
+    if (!missingColumn) return { error: withReason.error, storedReason: false }
+
+    const plain = await supabase
+      .from("tutor_applications")
+      .update({ status, reviewed_at })
+      .eq("id", id)
+
+    return { error: plain.error, storedReason: false }
+  }
+
+  async function handleReject(app: Application) {
+    const reason = reasons[app.id]?.trim()
+    if (!reason) {
+      setMessage("거절 사유를 적어 주세요. 신청자에게 이 글이 보여요.")
+      return
+    }
+
+    setMessage("처리 중...")
+    const { error, storedReason } = await saveDecision(app.id, "rejected", reason)
 
     if (error) {
       setMessage("거절하지 못했어요: " + error.message)
       return
     }
 
-    setMessage("거절했어요.")
+    setMessage(
+      storedReason
+        ? "거절했어요. 사유는 신청 페이지에 보여요."
+        : "거절했어요. 사유 칸은 데이터베이스 반영 후에 저장돼요."
+    )
     checkAdminAndLoad()
   }
 
@@ -198,20 +221,38 @@ export default function AdminApplicationsPage() {
           {app.hourly_rate?.toLocaleString()}원/시간
         </p>
 
+        {app.decision_reason && (
+          <p className="mb-3 text-sm text-zinc-300">신청자에게 보임: {app.decision_reason}</p>
+        )}
+
         {app.status === "pending" && (
-          <div className="flex gap-2">
-            <button
-              onClick={() => handleApprove(app)}
-              className="btn btn-primary"
-            >
-              승인
-            </button>
-            <button
-              onClick={() => handleReject(app)}
-              className="btn btn-danger"
-            >
-              거절
-            </button>
+          <div className="space-y-2">
+            <label className="block text-sm text-zinc-400">
+              거절 사유
+              <textarea
+                value={reasons[app.id] ?? ""}
+                onChange={(e) =>
+                  setReasons((current) => ({ ...current, [app.id]: e.target.value }))
+                }
+                className="field mt-1"
+                rows={2}
+                placeholder="신청자에게 그대로 보여요. 이메일은 보내지 않아요."
+              />
+            </label>
+            <div className="flex gap-2">
+              <button
+                onClick={() => handleApprove(app)}
+                className="btn btn-primary"
+              >
+                승인
+              </button>
+              <button
+                onClick={() => handleReject(app)}
+                className="btn btn-danger"
+              >
+                거절
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -71,8 +71,8 @@ export default async function TermsPage({
         <h2 className="text-white font-semibold">{ko ? "4. 수수료" : "4. Fees"}</h2>
         <p>
           {ko
-            ? "플랫폼 결제가 열리기 전에는 수업료를 사이트에서 받지 않아요. 결제 연동 후 성사 수수료는 수업료의 8%를 기준으로 하고, 자세한 규칙은 따로 알려 드려요."
-            : "We do not collect lesson fees on the site until payments are enabled. After that, the platform fee is 8% of the lesson price, with details announced separately."}
+            ? "지금은 소개와 연결만 해요. 수업료를 사이트에서 받지 않아요. 체험팩과 추천 슬롯은 판매할 예정이고, 확정 전에는 준비 중이에요. 초안에 적힌 성사 수수료 8%는 아직 확정이 아니에요."
+            : "For now the site only introduces people and connects them. It does not collect lesson fees. The experience pack and recommended slot will be for sale, and stay marked in preparation until the price is confirmed. The draft 8% fee is not final."}
         </p>
       </section>
 

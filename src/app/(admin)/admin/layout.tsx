@@ -2,6 +2,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import Providers from "@/components/Providers"
+import SiteAnalytics from "@/components/SiteAnalytics"
 import { bodyClassName, themeBootScript } from "@/lib/fonts"
 import { siteMetadata, siteViewport } from "@/lib/site-metadata"
 import "../../globals.css"
@@ -59,6 +60,7 @@ export default async function AdminLayout({
             </header>
             {children}
           </div>
+          <SiteAnalytics />
         </Providers>
       </body>
     </html>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { pageMeta } from "@/lib/seo"
+import { commerce, offerStatusLabel } from "@/lib/commerce"
 
 export async function generateMetadata({
   params,
@@ -15,8 +16,8 @@ export async function generateMetadata({
     path: "/fees",
     title: ko ? "수수료 · 환불" : "Fees and refunds",
     description: ko
-      ? "오작교는 무료이고 어떤 상품에도 들어 있지 않아요. 체험팩과 추천 슬롯은 아직 판매하지 않아요. 수업료는 사이트에서 받지 않아요."
-      : "Ojakgyo is free and not part of a package. The experience pack and recommended slot are not for sale. The site does not charge lesson fees yet.",
+      ? "오작교는 무료예요. 체험팩과 추천 슬롯은 판매할 예정이고 가격은 준비 중이에요. 수업료는 사이트에서 받지 않아요."
+      : "Ojakgyo is free. The experience pack and recommended slot will be for sale, and the price is in preparation. The site does not charge lesson fees.",
   })
 }
 
@@ -39,6 +40,15 @@ export default async function FeesPage({
           ? "버전 0.1 · 2026-09-01 · 플랫폼 결제가 열리기 전에는 아래 금액은 적용되지 않아요."
           : "v0.1 · 2026-09-01 · Fee and refund amounts do not apply until in-app payments launch."}
       </p>
+
+      <section className="space-y-2">
+        <h2 className="text-white font-semibold">{ko ? "사업자 정보" : "Business details"}</h2>
+        <p>
+          {ko
+            ? "아직 없어요. 상호, 등록번호, 대표자, 주소, 연락처는 등록한 뒤에 이 자리에 적어요."
+            : "Not yet. The business name, registration number, representative, address, and contact will go here after registration."}
+        </p>
+      </section>
 
       <section className="space-y-2">
         <h2 className="text-white font-semibold">{ko ? "1. 지금" : "1. Until payments"}</h2>
@@ -96,8 +106,17 @@ export default async function FeesPage({
         </h2>
         <p>
           {ko
-            ? "체험팩은 첫 유료 수업 다음에 제안할 짧은 수업 묶음이에요. 추천 슬롯은 튜터 프로필을 목록 앞에 두는 유료 자리예요. 둘 다 아직 판매하지 않고, 이 페이지에 가격을 적지 않아요."
-            : "An experience pack would be a short series after the first paid lesson. A recommended slot would place a tutor profile nearer the top of the list. Neither is for sale, and this page lists no price for them."}
+            ? "체험팩은 첫 수업 다음의 짧은 수업 묶음이에요. 추천 슬롯은 튜터 프로필을 목록 앞에 두는 자리예요. 둘 다 판매할 예정이고, 가격은 준비 중이에요. 이 사이트에서 결제하지는 않아요."
+            : "An experience pack is a short series after the first lesson. A recommended slot places a tutor profile nearer the top of the list. Both will be for sale, the price is in preparation, and this site does not take payment."}
+        </p>
+        <p>
+          {commerce.published
+            ? ko
+              ? `체험팩 ${commerce.experiencePack.lessons}회 × ${commerce.experiencePack.minutes}분 ${commerce.experiencePack.priceKrw.toLocaleString("ko-KR")}원. 추천 슬롯 ${commerce.recommendedSlot.days}일 ${commerce.recommendedSlot.priceKrw.toLocaleString("ko-KR")}원.`
+              : `Experience pack ${commerce.experiencePack.lessons} × ${commerce.experiencePack.minutes} min, ${commerce.experiencePack.priceKrw.toLocaleString("en-US")} KRW. Recommended slot ${commerce.recommendedSlot.days} days, ${commerce.recommendedSlot.priceKrw.toLocaleString("en-US")} KRW.`
+            : ko
+              ? `가격은 ${offerStatusLabel(locale)}이에요. 금액은 아직 적지 않아요.`
+              : `The price is ${offerStatusLabel(locale).toLowerCase()}. No amount is listed yet.`}
         </p>
         <p>
           {ko

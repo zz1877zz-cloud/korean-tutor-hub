@@ -3,9 +3,9 @@ import { SITE_URL } from "@/lib/seo"
 export function GET() {
   const body = `# Korean Tutor Hub
 
-> Korean Tutor Hub is for people learning Korean outside Korea. Start with a song you already love, and turn that lyric into Korean you can use in a drama, on a trip, or with a friend. Ojakgyo is a free chat on a tutor’s page. It is not part of any paid product. This site does not charge for lessons yet. The experience pack and the recommended slot are not for sale, and no price is listed for them.
+> Korean Tutor Hub is for people learning Korean outside Korea. Start with a song you already love, and turn that lyric into Korean you can use in a drama, on a trip, or with a friend. Ojakgyo is a free chat on a tutor’s page. It is not part of any paid product. This site does not charge for lessons. The experience pack and the recommended slot will be for sale, and the price is in preparation.
 
-Korean Tutor Hub는 한국 밖에서 한국어를 배우는 사람을 위한 곳이에요. 이미 좋아하는 노래로 시작해서, 그 가사를 드라마, 여행, 친구와의 대화에서 쓸 수 있게 맞춰요. 오작교는 튜터 페이지의 무료 대화예요. 유료 상품에 들어 있지 않아요. 이 사이트는 아직 수업료를 받지 않아요. 체험팩과 추천 슬롯은 아직 팔지 않고, 가격도 적지 않아요.
+Korean Tutor Hub는 한국 밖에서 한국어를 배우는 사람을 위한 곳이에요. 이미 좋아하는 노래로 시작해서, 그 가사를 드라마, 여행, 친구와의 대화에서 쓸 수 있게 맞춰요. 오작교는 튜터 페이지의 무료 대화예요. 유료 상품에 들어 있지 않아요. 이 사이트는 수업료를 받지 않아요. 체험팩과 추천 슬롯은 판매할 예정이고, 가격은 준비 중이에요.
 
 ## Pages
 

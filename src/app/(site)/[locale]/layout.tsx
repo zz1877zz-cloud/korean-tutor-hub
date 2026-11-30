@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import GatGhosts from "@/components/GatGhosts"
+import SiteAnalytics from "@/components/SiteAnalytics"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import Providers from "@/components/Providers"
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
               <Footer />
             </div>
             <GatGhosts />
+            <SiteAnalytics />
           </NextIntlClientProvider>
         </Providers>
       </body>
