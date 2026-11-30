@@ -93,7 +93,10 @@ export default function Header() {
   }
 
   return (
-    <header className="site-header sticky top-0 z-50 px-3 pt-3 md:px-6">
+    <header
+      className="site-header sticky top-0 z-50 px-3 pt-3 md:px-6"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="nav-shell mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 md:px-4">
         <Link href="/" className="brand-mark">
           {t("appName")}

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import JsonLd from "@/components/JsonLd"
+import Reveal from "@/components/Reveal"
 import TrackView from "@/components/TrackView"
 import { pageMeta } from "@/lib/seo"
 import { siteGraph, type FaqItem } from "@/lib/jsonld"
@@ -64,6 +65,7 @@ export default async function HomePage({
       </section>
 
       <div className="page-flow">
+        <Reveal>
         <section id="trial" aria-labelledby="trial-heading">
           <h2 id="trial-heading">
             {t("trialTitle")}
@@ -75,7 +77,9 @@ export default async function HomePage({
             {t("ctaTutors")}
           </Link>
         </section>
+        </Reveal>
 
+        <Reveal>
         <section id="path" aria-labelledby="path-heading">
           <h2 id="path-heading">
             {t("pathTitle")}
@@ -102,7 +106,9 @@ export default async function HomePage({
             ))}
           </ol>
         </section>
+        </Reveal>
 
+        <Reveal>
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">
             {t("faqTitle")}
@@ -116,6 +122,7 @@ export default async function HomePage({
             ))}
           </div>
         </section>
+        </Reveal>
       </div>
 
       <TrackView name="view_home" />

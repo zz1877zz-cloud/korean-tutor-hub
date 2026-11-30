@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/seo"
 import { tutorListGraph } from "@/lib/jsonld"
 import { createClient } from "@/lib/supabase/server"
 import { logQueryFailure } from "@/lib/supabase-log"
+import Reveal from "@/components/Reveal"
 import TrackView from "@/components/TrackView"
 
 const tutorColumns =
@@ -86,7 +87,9 @@ export default async function TutorsPage({
           {t("loadError")}
         </p>
       ) : (
-        <TutorList initialTutors={tutors} />
+        <Reveal>
+          <TutorList initialTutors={tutors} />
+        </Reveal>
       )}
       <TrackView name="view_tutors" />
       <JsonLd data={tutorListGraph(locale, t("subtitle"), loadFailed ? [] : tutors)} />
