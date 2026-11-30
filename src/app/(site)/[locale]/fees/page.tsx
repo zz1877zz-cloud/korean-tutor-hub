@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { pageMeta } from "@/lib/seo"
+import { commerce } from "@/lib/commerce"
 
 export async function generateMetadata({
   params,
@@ -15,8 +16,8 @@ export async function generateMetadata({
     path: "/fees",
     title: ko ? "수수료 · 환불" : "Fees and refunds",
     description: ko
-      ? "오작교는 무료이고 어떤 상품에도 들어 있지 않아요. 체험팩과 추천 슬롯은 아직 판매하지 않아요. 수업료는 사이트에서 받지 않아요."
-      : "Ojakgyo is free and not part of a package. The experience pack and recommended slot are not for sale. The site does not charge lesson fees yet.",
+      ? `오작교는 무료예요. 체험팩은 ${commerce.experiencePack.priceKrw.toLocaleString("ko-KR")}원, 추천 슬롯은 ${commerce.recommendedSlot.priceKrw.toLocaleString("ko-KR")}원이에요. 완료된 수업 수수료는 ${commerce.feePercent}%이고, 수업료는 사이트에서 받지 않아요.`
+      : `Ojakgyo is free. The experience pack is ${commerce.experiencePack.priceKrw.toLocaleString("en-US")} KRW and the recommended slot is ${commerce.recommendedSlot.priceKrw.toLocaleString("en-US")} KRW. The fee on a completed lesson is ${commerce.feePercent}%. The site does not collect payment.`,
   })
 }
 
@@ -32,13 +33,22 @@ export default async function FeesPage({
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 text-zinc-300 text-sm leading-relaxed space-y-6">
       <h1 className="text-2xl font-bold text-white">
-        {ko ? "수수료 · 환불 세칙 (초안)" : "Fees & Refunds (draft)"}
+        {ko ? "수수료 · 환불" : "Fees and refunds"}
       </h1>
       <p className="text-zinc-500">
         {ko
-          ? "버전 0.1 · 2026-09-01 · 플랫폼 결제가 열리기 전에는 아래 금액은 적용되지 않아요."
-          : "v0.1 · 2026-09-01 · Fee and refund amounts do not apply until in-app payments launch."}
+          ? "2026-11-30 확정. 가격과 수수료는 공개되어 있어요. 수업료는 아직 이 사이트에서 받지 않아요."
+          : "Confirmed 2026-11-30. Prices and the fee are public. The site still does not collect lesson fees."}
       </p>
+
+      <section className="space-y-2">
+        <h2 className="text-white font-semibold">{ko ? "사업자 정보" : "Business details"}</h2>
+        <p>
+          {ko
+            ? "아직 없어요. 상호, 등록번호, 대표자, 주소, 연락처는 등록한 뒤에 이 자리에 적어요."
+            : "Not yet. The business name, registration number, representative, address, and contact will go here after registration."}
+        </p>
+      </section>
 
       <section className="space-y-2">
         <h2 className="text-white font-semibold">{ko ? "1. 지금" : "1. Until payments"}</h2>
@@ -53,13 +63,13 @@ export default async function FeesPage({
         <h2 className="text-white font-semibold">{ko ? "2. 결제 연동 후 수수료" : "2. Platform fee after checkout"}</h2>
         <p>
           {ko
-            ? "수업이 사이트에서 결제되고 상태가 completed가 되면, 회사 수수료는 수업료의 8%예요. 부가세·원천징수는 사업자 등록 후 알려 드려요."
-            : "When a lesson is paid on the site and marked completed, the platform fee is 8% of the lesson price. VAT and withholding will be announced after business registration."}
+            ? `완료된 수업의 수수료는 수업료의 ${commerce.feePercent}%예요. 오작교와 첫 연결에서는 수수료가 없어요. 부가세·원천징수는 사업자 등록 후 알려 드려요. 지금은 사이트에서 결제하지 않아요.`
+            : `The fee on a completed lesson is ${commerce.feePercent}% of the lesson price. Ojakgyo and the first introduction have no fee. VAT and withholding will be announced after business registration. The site does not collect payment now.`}
         </p>
         <p>
           {ko
-            ? "정산 초안: 매월 1일부터 말일까지 끝난 수업은 다음 달 15일에 튜터 계좌로 보내요. 환불·차지백·진행하지 않은 수업은 빼거나 상계해요."
-            : "Payout draft: completed lessons from the 1st–last of the month are paid on the 15th of the next month. Refunds, chargebacks, and untaught lessons are excluded or offset."}
+            ? "정산: 매월 1일부터 말일까지 끝난 수업은 다음 달 15일에 튜터 계좌로 보내요. 환불·차지백·진행하지 않은 수업은 빼거나 상계해요. 이 정산은 사이트 결제가 열린 뒤에 시작해요."
+            : "Payout: completed lessons from the 1st through the end of the month are paid on the 15th of the next month. Refunds, chargebacks, and untaught lessons are excluded or offset. Payouts start after on-site checkout exists."}
         </p>
       </section>
 
@@ -67,8 +77,8 @@ export default async function FeesPage({
         <h2 className="text-white font-semibold">{ko ? "3. 학생 취소 (결제 후)" : "3. Student cancel (after payment)"}</h2>
         <p>
           {ko
-            ? "예약 확정 시각 기준 24시간 이전 취소: 전액 환불. 24시간 이내: 수업료의 50% 환불(세칙 확정 전 제안). 수업 시작 이후: 환불 없음. 튜터 귀책이면 전액."
-            : "Cancel 24 hours or more before the confirmed time: full refund. Within 24 hours: 50% refund (proposal, not final). After start: no refund. Tutor’s fault: full refund."}
+            ? "예약 확정 시각 기준 24시간 이전 취소는 전액 환불이에요. 24시간 이내는 수업료의 50%를 돌려요. 수업이 시작된 뒤에는 환불이 없고, 튜터 잘못이면 전액이에요. 이 환불은 사이트에서 돈을 받은 뒤에 적용해요."
+            : "Cancel 24 hours or more before the confirmed time for a full refund. Within 24 hours, half the lesson price is refunded. After the lesson starts there is no refund, unless it is the tutor’s fault. These refunds apply once the site has collected the money."}
         </p>
       </section>
 
@@ -96,8 +106,8 @@ export default async function FeesPage({
         </h2>
         <p>
           {ko
-            ? "체험팩은 첫 유료 수업 다음에 제안할 짧은 수업 묶음이에요. 추천 슬롯은 튜터 프로필을 목록 앞에 두는 유료 자리예요. 둘 다 아직 판매하지 않고, 이 페이지에 가격을 적지 않아요."
-            : "An experience pack would be a short series after the first paid lesson. A recommended slot would place a tutor profile nearer the top of the list. Neither is for sale, and this page lists no price for them."}
+            ? `체험팩은 ${commerce.experiencePack.minutes}분 수업 ${commerce.experiencePack.lessons}회, ${commerce.experiencePack.priceKrw.toLocaleString("ko-KR")}원이에요. 추천 슬롯은 목록 앞자리 ${commerce.recommendedSlot.days}일에 ${commerce.recommendedSlot.priceKrw.toLocaleString("ko-KR")}원이에요. 지금은 이 사이트에서 결제하지 않아요.`
+            : `The experience pack is ${commerce.experiencePack.lessons} lessons of ${commerce.experiencePack.minutes} minutes for ${commerce.experiencePack.priceKrw.toLocaleString("en-US")} KRW. A recommended slot is ${commerce.recommendedSlot.days} days near the top of the list for ${commerce.recommendedSlot.priceKrw.toLocaleString("en-US")} KRW. The site does not collect payment now.`}
         </p>
         <p>
           {ko
@@ -110,8 +120,8 @@ export default async function FeesPage({
         <h2 className="text-white font-semibold">{ko ? "7. 변경" : "7. Changes"}</h2>
         <p>
           {ko
-            ? "숫자(8%, 24시간, 50%, 15일)는 초안이에요. 결제가 열리기 전에 이 페이지에서 확정본을 알려 드려요."
-            : "The numbers (8%, 24 hours, 50%, the 15th) are a draft. A final version will be posted here before checkout opens."}
+            ? `완료된 수업의 수수료 ${commerce.feePercent}%와 위의 체험팩·추천 슬롯 가격은 2026-11-30에 확정했어요. 수업료는 아직 이 사이트에서 나가지 않아요.`
+            : `The ${commerce.feePercent}% fee on a completed lesson and the prices above were confirmed on 2026-11-30. Lesson fees still do not leave this site.`}
         </p>
       </section>
     </div>

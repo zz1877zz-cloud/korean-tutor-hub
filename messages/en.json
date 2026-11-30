@@ -6,7 +6,9 @@
     "noteLabel": "Preferred schedule · note",
     "notePlaceholder": "e.g. Weekday evenings after 8pm, once a week, 30-min video",
     "notConfirmed": "Accepting a consultation is not a confirmed lesson. Request a booking and wait for the tutor to confirm.",
-    "feesLink": "Fees and refunds draft",
+    "feesLink": "Fees and refunds",
+    "slotLabel": "Time",
+    "slotNone": "We’ll match the time later. I’ll just send a note.",
     "submit": "Send booking request",
     "submitting": "Sending…",
     "needLogin": "Please sign in.",
@@ -84,7 +86,7 @@
     "ctaFees": "Fees and refunds draft",
     "ctaTeach": "Teach here?",
     "pathTitle": "What happens next",
-    "pathLead": "You can do the first two steps today. The experience pack and the recommended slot are marked because they aren’t for sale yet.",
+    "pathLead": "You can do the first two steps today. The experience pack is four 30-minute lessons for 88,000 KRW, and a recommended slot is 22,000 KRW for 7 days. The fee on a completed lesson is 10%. This site does not take payment.",
     "step1Badge": "Start",
     "step1Title": "Lyrics",
     "step1Body": "Bring a song you already sing. That’s where the lesson starts.",
@@ -94,12 +96,12 @@
     "step3Badge": "Next",
     "step3Title": "First lesson",
     "step3Body": "If the chat feels right, ask for a first lesson. We don’t take payment on this site yet.",
-    "step4Badge": "Later",
+    "step4Badge": "88,000 KRW",
     "step4Title": "Experience pack",
-    "step4Body": "A short run of lessons after the first one. Not for sale, so there’s no price here.",
-    "step5Badge": "Later",
+    "step4Body": "Four 30-minute lessons for 88,000 KRW. This site does not take payment yet.",
+    "step5Badge": "22,000 KRW",
     "step5Title": "Recommended slot",
-    "step5Body": "A paid spot tutors may buy later, to sit nearer the top. Nobody has paid for today’s order.",
+    "step5Body": "Seven days nearer the top of the list for 22,000 KRW. Today’s order is not changed by that price yet.",
     "tutorsTitle": "Tutors",
     "tutorsLead": "You only see profiles we’ve approved. If there are no reviews, the star stays blank.",
     "tutorsMore": "See all",
@@ -121,7 +123,7 @@
       },
       {
         "q": "Are the experience pack and the recommended slot for sale?",
-        "a": "No. They aren’t for sale, and this site lists no price for them."
+        "a": "The experience pack is four 30-minute lessons for 88,000 KRW. A recommended slot is 22,000 KRW for 7 days. This site does not take payment."
       },
       {
         "q": "How do I start?",
@@ -211,7 +213,10 @@
     "gateCta": "Log in to apply",
     "submit": "Send application",
     "submitting": "Sending...",
-    "success": "Got it. We’ll read your intro and get back to you."
+    "success": "Got it. We’ll read your intro and leave the result on this page. We don’t email it.",
+    "statusPending": "We’re reading your application.",
+    "statusApproved": "You’re approved.",
+    "statusRejected": "This application didn’t go through."
   },
   "studio": {
     "title": "Channel profile",

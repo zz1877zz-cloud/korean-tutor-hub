@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import Link from "next/link"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import TutorBookingActions from "@/components/TutorBookingActions"
+import TutorSlots from "@/components/TutorSlots"
 
 export default async function TutorBookingsPage({
   params,
@@ -69,6 +70,7 @@ export default async function TutorBookingsPage({
       </h1>
       <p className="text-zinc-400 text-sm mb-2">{t("tutorBookingsDesc")}</p>
       <p className="text-xs text-zinc-500 mb-8">{t("bridgeNote")}</p>
+      <TutorSlots tutorId={tutor.id} locale={locale} />
 
       {error && <p className="text-rose-400 text-sm mb-4">{error.message}</p>}
 

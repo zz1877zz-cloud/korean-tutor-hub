@@ -19,13 +19,43 @@ export default function ApplyTutorPage() {
   const [message, setMessage] = useState("")
   const [loading, setLoading] = useState(false)
   const [authed, setAuthed] = useState<boolean | null>(null)
+  const [application, setApplication] = useState<{
+    status: string
+    decision_reason: string | null
+  } | null>(null)
   const supabase = createClient()
 
   useEffect(() => {
     supabase.auth
       .getUser()
-      .then(({ data }) => {
-        setAuthed(Boolean(data.user))
+      .then(async ({ data }) => {
+        const user = data.user
+        setAuthed(Boolean(user))
+        if (!user) return
+        const full = await supabase
+          .from("tutor_applications")
+          .select("status, decision_reason, created_at")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+        if (!full.error && full.data) {
+          setApplication({
+            status: full.data.status,
+            decision_reason: full.data.decision_reason ?? null,
+          })
+          return
+        }
+        const plain = await supabase
+          .from("tutor_applications")
+          .select("status, created_at")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+        if (!plain.error && plain.data) {
+          setApplication({ status: plain.data.status, decision_reason: null })
+        }
       })
       .catch(() => setAuthed(false))
   }, [])
@@ -76,6 +106,7 @@ export default function ApplyTutorPage() {
     }
 
     trackEvent("submit_apply")
+    setApplication({ status: "pending", decision_reason: null })
     setMessage(t("success"))
     setLoading(false)
   }
@@ -118,7 +149,24 @@ export default function ApplyTutorPage() {
         </div>
       )}
 
-      {authed && (
+      {application && (
+        <div className="surface mb-6 p-5">
+          <p className="text-sm font-medium text-white">
+            {application.status === "approved"
+              ? t("statusApproved")
+              : application.status === "rejected"
+                ? t("statusRejected")
+                : t("statusPending")}
+          </p>
+          {application.decision_reason && (
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              {application.decision_reason}
+            </p>
+          )}
+        </div>
+      )}
+
+      {authed && application?.status !== "pending" && application?.status !== "approved" && (
       <form
         onSubmit={handleSubmit}
         className="surface space-y-4 p-6"
