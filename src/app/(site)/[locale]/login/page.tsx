@@ -6,6 +6,7 @@ import { ensureProfile } from "@/lib/supabase/ensure-profile"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
+import { safeInternalPath } from "@/lib/safe-next"
 
 export default function LoginPage() {
   const t = useTranslations("auth")
@@ -45,7 +46,8 @@ export default function LoginPage() {
     }
 
     await ensureProfile(supabase, data.user)
-    router.push(`/${locale}/tutors`)
+    const next = safeInternalPath(searchParams.get("next"), `/${locale}/tutors`)
+    router.push(next)
     router.refresh()
   }
 
@@ -55,11 +57,12 @@ export default function LoginPage() {
     setMessage("")
 
     const origin = window.location.origin
+    const next = safeInternalPath(searchParams.get("next"), `/${locale}/tutors`)
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${origin}/auth/callback?next=/${locale}/tutors`,
+        emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     })
 

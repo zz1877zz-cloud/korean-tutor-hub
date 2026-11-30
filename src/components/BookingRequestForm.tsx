@@ -2,8 +2,9 @@
 
 import { useState } from "react"
 import { createClient } from "@/lib/supabase/client"
-import { useRouter } from "@/i18n/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
+import { trackEvent } from "@/lib/track-event"
 
 export default function BookingRequestForm({
   tutorId,
@@ -49,6 +50,16 @@ export default function BookingRequestForm({
       return
     }
 
+    trackEvent("submit_booking")
+    void fetch("/api/notify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "booking",
+        preview: note.trim(),
+      }),
+    })
+
     router.push("/my-bookings")
     router.refresh()
   }
@@ -67,7 +78,12 @@ export default function BookingRequestForm({
         />
       </div>
 
-      <p className="text-xs text-zinc-500">{t("notConfirmed")}</p>
+      <p className="text-xs leading-relaxed text-zinc-500">
+        {t("notConfirmed")}{" "}
+        <Link href="/fees" className="underline underline-offset-4">
+          {t("feesLink")}
+        </Link>
+      </p>
 
       {error && <p className="text-sm text-rose-400">{error}</p>}
 

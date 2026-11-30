@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server"
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
+import { safeInternalPath } from "@/lib/safe-next"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get("code")
-  const next = searchParams.get("next") ?? "/ko/tutors"
+  const next = safeInternalPath(searchParams.get("next"), "/ko/tutors")
   const already = searchParams.get("already") === "1"
 
   if (!code) {

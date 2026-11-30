@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import BookingRequestForm from "@/components/BookingRequestForm"
+import TrackView from "@/components/TrackView"
 
 export default async function NewBookingPage({
   params,
@@ -17,16 +18,17 @@ export default async function NewBookingPage({
   const t = await getTranslations("booking")
   const supabase = await createClient()
 
+  if (!tutorId) {
+    redirect(`/${locale}/tutors`)
+  }
+
   const {
     data: { user },
   } = await supabase.auth.getUser()
 
   if (!user) {
-    redirect(`/${locale}/login`)
-  }
-
-  if (!tutorId) {
-    redirect(`/${locale}/tutors`)
+    const next = `/${locale}/bookings/new?tutor=${encodeURIComponent(tutorId)}`
+    redirect(`/${locale}/login?next=${encodeURIComponent(next)}`)
   }
 
   const { data: tutor } = await supabase
@@ -55,6 +57,7 @@ export default async function NewBookingPage({
         )}
       </div>
 
+      <TrackView name="open_booking" />
       <BookingRequestForm
         tutorId={tutor.id}
         consultationId={consultationId ?? null}

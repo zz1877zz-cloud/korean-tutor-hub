@@ -11,6 +11,7 @@ import { specialtyLabel } from "@/lib/specialties"
 import { pageMeta } from "@/lib/seo"
 import { formatHourly, formatRating } from "@/lib/tutor-display"
 import JsonLd from "@/components/JsonLd"
+import TrackView from "@/components/TrackView"
 import { tutorProfileGraph } from "@/lib/jsonld"
 
 function clip(text: string, max = 150) {
@@ -115,6 +116,9 @@ export default async function TutorDetailPage({
               <p className="price text-xl">{price ?? t("rateUnset")}</p>
               <p className={rating ? "rating text-sm" : "text-sm text-zinc-300"}>
                 {rating ? `★ ${rating}` : t("reviewsPending")}
+                {(reviews ?? []).length > 0
+                  ? ` · ${t("reviewCount", { count: (reviews ?? []).length })}`
+                  : ""}
               </p>
             </div>
           </div>
@@ -200,6 +204,7 @@ export default async function TutorDetailPage({
           ))}
         </div>
       </section>
+      <TrackView name="view_tutor" />
       <JsonLd data={tutorProfileGraph(tutor, locale)} />
     </div>
   )

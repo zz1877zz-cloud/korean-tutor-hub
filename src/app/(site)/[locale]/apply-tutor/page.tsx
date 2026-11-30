@@ -5,12 +5,13 @@ import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import AvatarUpload from "@/components/AvatarUpload"
+import { trackEvent } from "@/lib/track-event"
 
 export default function ApplyTutorPage() {
   const t = useTranslations("apply")
   const locale = useLocale()
   const [bio, setBio] = useState("")
-  const [hourlyRate, setHourlyRate] = useState("30000")
+  const [hourlyRate, setHourlyRate] = useState("")
   const [specialties, setSpecialties] = useState("")
   const [languages, setLanguages] = useState("")
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
@@ -74,6 +75,7 @@ export default function ApplyTutorPage() {
       return
     }
 
+    trackEvent("submit_apply")
     setMessage(t("success"))
     setLoading(false)
   }
@@ -107,7 +109,10 @@ export default function ApplyTutorPage() {
       {authed === false && (
         <div className="surface p-6">
           <p className="text-sm leading-relaxed text-zinc-300">{t("gate")}</p>
-          <Link href={`/${locale}/login`} className="btn btn-primary mt-4">
+          <Link
+            href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/apply-tutor`)}`}
+            className="btn btn-primary mt-4"
+          >
             {t("gateCta")}
           </Link>
         </div>
@@ -151,7 +156,9 @@ export default function ApplyTutorPage() {
             type="number"
             value={hourlyRate}
             onChange={(e) => setHourlyRate(e.target.value)}
+            placeholder={t("ratePlaceholder")}
             className="field"
+            min={1}
             required
           />
         </div>

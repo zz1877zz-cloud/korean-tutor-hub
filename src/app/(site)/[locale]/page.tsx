@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import JsonLd from "@/components/JsonLd"
+import TrackView from "@/components/TrackView"
 import { pageMeta } from "@/lib/seo"
 import { siteGraph, type FaqItem } from "@/lib/jsonld"
 
@@ -54,7 +55,12 @@ export default async function HomePage({
             {t("ctaTrial")}
           </a>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-zinc-400">{t("ctaNote")}</p>
+        <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+          {t("ctaNote")}{" "}
+          <Link href="/fees" className="underline underline-offset-4">
+            {t("ctaFees")}
+          </Link>
+        </p>
       </section>
 
       <div className="page-flow">
@@ -112,6 +118,7 @@ export default async function HomePage({
         </section>
       </div>
 
+      <TrackView name="view_home" />
       <JsonLd data={jsonLd} />
     </div>
   )

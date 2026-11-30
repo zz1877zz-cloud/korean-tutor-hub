@@ -3,7 +3,8 @@
 import { useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "@/i18n/navigation"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+import { trackEvent } from "@/lib/track-event"
 
 export default function ConsultationRequestButton({
   tutorId,
@@ -11,6 +12,7 @@ export default function ConsultationRequestButton({
   tutorId: string
 }) {
   const t = useTranslations("ojakgyo")
+  const locale = useLocale()
   const router = useRouter()
   const supabase = createClient()
   const [open, setOpen] = useState(false)
@@ -31,7 +33,8 @@ export default function ConsultationRequestButton({
 
     if (!user) {
       setLoading(false)
-      router.push("/login")
+      const next = `/${locale}/tutors/${tutorId}`
+      router.push(`/login?next=${encodeURIComponent(next)}`)
       return
     }
 
@@ -58,6 +61,7 @@ export default function ConsultationRequestButton({
       }),
     })
 
+    trackEvent("submit_ojakgyo")
     setResult(t("success"))
     setMessage("")
     setOpen(false)
@@ -68,7 +72,10 @@ export default function ConsultationRequestButton({
       {!open ? (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            trackEvent("open_ojakgyo")
+            setOpen(true)
+          }}
           className="btn btn-primary btn-block"
         >
           {t("requestButton")}
