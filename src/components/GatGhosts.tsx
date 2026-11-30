@@ -7,7 +7,6 @@ const STORAGE_KEY = "kth-ghosts"
 
 const GHOSTS = [
   { id: "lg", width: 88, follow: 0.015, bob: 4.4, phase: 0.3, ox: -16, oy: 28 },
-  { id: "md", width: 58, follow: 0.0084, bob: 3.4, phase: 1.6, ox: -78, oy: 46 },
   { id: "sm", width: 40, follow: 0.0048, bob: 2.4, phase: 2.8, ox: 36, oy: 54 },
 ] as const
 
@@ -57,17 +56,6 @@ function GhostShape({ face }: { face: GhostId }) {
           <path className="gat-mouth gat-mouth-lg" d="M24.8 56.4Q32 64.2 39.2 56.4" />
         </>
       ) : null}
-      {face === "md" ? (
-        <>
-          <ellipse className="gat-blush" cx="22.4" cy="55.2" rx="3.6" ry="2.15" />
-          <ellipse className="gat-blush" cx="41.6" cy="55.2" rx="3.6" ry="2.15" />
-          <circle className="gat-eye" cx="26" cy="49.4" r="2.55" />
-          <circle className="gat-eye" cx="38" cy="49.4" r="2.55" />
-          <circle className="gat-eye-light" cx="26.9" cy="48.5" r="0.85" />
-          <circle className="gat-eye-light" cx="38.9" cy="48.5" r="0.85" />
-          <path className="gat-mouth" d="M27.2 56.2q4.8 4.4 9.6 0" />
-        </>
-      ) : null}
       {face === "sm" ? (
         <>
           <ellipse className="gat-blush" cx="22" cy="55.4" rx="3.8" ry="2.3" />
@@ -85,7 +73,7 @@ function GhostShape({ face }: { face: GhostId }) {
   )
 }
 
-export function GatGhostMark({ variant = "md" }: { variant?: GhostId }) {
+export function GatGhostMark({ variant = "sm" }: { variant?: GhostId }) {
   return <GhostShape face={variant} />
 }
 
